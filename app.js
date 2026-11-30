@@ -19,6 +19,7 @@
       iframe.src = 'https://www.instagram.com/p/' + id + '/embed/';
       iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       iframe.allowFullscreen = true;
+      iframe.setAttribute('scrolling', 'no');
       container.replaceChildren(iframe);
       document.getElementById('video-original').href = 'https://www.instagram.com/reel/' + id + '/';
       openDialog(videoDialog, button);
@@ -40,4 +41,38 @@
       trigger?.focus();
     });
   });
+})();
+
+(() => {
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (motion.matches || !('IntersectionObserver' in window)) return;
+  const targets = [...document.querySelectorAll('.hero-inner > *, .section-heading > div, .section-heading > p, .metric-card, .metrics-bottom, .audience-copy > *, .audience-chart, .reel-card, .authorial-copy > *, .partnership-list article, .partnership-end, .contact-copy > *')];
+  const reveal = element => {
+    element.classList.remove('reveal-pending');
+    element.classList.add('is-visible');
+  };
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      reveal(entry.target);
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+  targets.forEach(element => {
+    const siblings = [...element.parentElement.children];
+    const delay = Math.min(siblings.indexOf(element) * 65, 195);
+    element.style.setProperty('--reveal-delay', delay + 'ms');
+    element.classList.add('reveal', 'reveal-pending');
+    observer.observe(element);
+  });
+  document.addEventListener('focusin', event => {
+    const pending = event.target.closest('.reveal-pending');
+    if (pending) reveal(pending);
+  });
+  motion.addEventListener('change', event => {
+    if (!event.matches) return;
+    observer.disconnect();
+    targets.forEach(reveal);
+  });
+  window.addEventListener('beforeprint', () => targets.forEach(reveal));
 })();
