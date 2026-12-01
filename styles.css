@@ -44,3 +44,49 @@
  .reels-grid{padding-bottom:6px;overflow-y:hidden;scrollbar-width:none}
 }
 @media(prefers-reduced-motion:reduce){.reveal,.reveal-pending,.reveal.is-visible{opacity:1;transform:none;transition:none}.button:hover{transform:none}}
+
+/* Boteco accents: warm print, handwritten invitations and a coaster seal. */
+:root{--boteco-paper:#eee2cc;--boteco-amber:#c7a474;--boteco-line:#b69a7040}
+.boteco-handline{font-family:'Caveat',Georgia,serif;font-size:1.5em;line-height:.95;letter-spacing:-.025em;position:relative;display:inline-block}
+.boteco-handline::after{content:"";position:absolute;left:2px;right:1px;bottom:-4px;height:5px;border-top:1px solid var(--orange);border-radius:50%;transform:rotate(-2deg);opacity:.75}
+.hero-intro{line-height:1.35}
+.boteco-seal{position:absolute;right:45px;bottom:104px;width:148px;height:148px;color:var(--boteco-paper);transform:rotate(11deg);opacity:.85}
+.boteco-seal svg{display:block;width:100%;height:100%}
+.boteco-ribbon{display:flex;justify-content:center;align-items:center;gap:38px;margin-top:44px;padding:23px 0;border-block:1px solid var(--boteco-line);color:var(--boteco-amber)}
+.boteco-ribbon>span{font-family:Georgia,serif;font-style:italic;font-size:20px;line-height:1;white-space:nowrap}
+.boteco-star{width:13px;height:13px;flex:none;color:var(--orange)}
+.overview.section{padding-top:100px}
+.overview h2 .muted,.content-section h2 .muted{font-family:Georgia,serif;font-style:italic;letter-spacing:-.055em;color:#b5a68f}
+.metric-card:not(.orange){border:1px solid #b69a7022;background:linear-gradient(145deg,#201b15,#171513)}
+.audience-panel{position:relative;background:var(--boteco-paper)}
+.audience-panel::after{content:"";position:absolute;inset:8px;border:1px solid #7b654b30;border-radius:21px;pointer-events:none}
+.boteco-content-note{display:flex;justify-content:flex-end;align-items:center;gap:12px;color:var(--boteco-amber);margin:-24px 12px 24px;font-family:'Caveat',Georgia,serif;font-size:28px;line-height:1.1;transform:rotate(-3deg)}
+.boteco-content-note svg{width:76px;height:28px;transform:rotate(7deg)}
+.reel-caption>.mono{color:var(--boteco-amber)}
+.authorial-panel{position:relative;background:#211b15}
+.boteco-studio-label{position:absolute;z-index:2;left:20px;top:20px;padding:6px 16px 8px;background:var(--boteco-paper);color:#33271b;font-family:'Caveat',Georgia,serif;font-size:24px;line-height:1;transform:rotate(-5deg);box-shadow:0 3px 12px #0002}
+.authorial-copy>.mono{display:inline-block;padding-bottom:8px;border-bottom:1px solid #c7a47455;letter-spacing:.12em}
+.partnership-section{background:var(--boteco-paper);position:relative}
+.partnership-inner{border-top:3px double #6f594a55;margin-top:15px}
+.partnership-list article{border-bottom-style:dashed;border-bottom-color:#6f594a55}
+.partnership-list article>.mono{border:1px solid #6f594a55;border-radius:50%;height:32px;width:32px;padding:0;display:grid;place-items:center;margin-top:2px}
+.boteco-contact-kicker{font-family:'Caveat',Georgia,serif;font-size:29px;line-height:1;letter-spacing:0;text-transform:lowercase;color:var(--boteco-paper);transform:rotate(-3deg);transform-origin:left center}
+@media(min-width:1600px){.boteco-seal{right:max(45px,calc((100vw - 1320px)/2));bottom:100px}}
+@media(min-width:810px) and (max-width:1199.98px){.boteco-seal{right:30px;width:120px;height:120px}.boteco-ribbon{gap:30px}}
+@media(max-width:809.98px){
+ .boteco-seal{width:92px;height:92px;top:265px;bottom:auto;right:17px;transform:rotate(12deg);opacity:.9}
+ .hero-intro{line-height:1.45}
+ .boteco-handline{font-size:1.6em}
+ .boteco-ribbon{margin-top:30px;gap:13px;padding:19px 0}
+ .boteco-ribbon>span{font-size:14px}
+ .boteco-star{width:9px;height:9px}
+ .overview.section{padding-top:72px}
+ .overview h2 .muted,.content-section h2 .muted{font-size:.98em}
+ .boteco-content-note{margin:-10px 6px 22px;font-size:26px;gap:5px}
+ .boteco-content-note svg{width:58px}
+ .boteco-studio-label{left:16px;top:18px;font-size:23px}
+ .partnership-list article{grid-template-columns:28px 1fr 22px;gap:12px}
+ .partnership-list article>.mono{height:25px;width:25px;font-size:9px}
+ .boteco-contact-kicker{font-size:27px;margin-bottom:24px}
+}
+@media(max-width:370px){.boteco-ribbon{gap:9px}.boteco-ribbon>span{font-size:12px}.boteco-seal{width:82px;height:82px;right:14px;top:275px}}
